@@ -1,0 +1,68 @@
+{
+  "title": "Near-Perfect Erdos Matching Conjecture with Explicit Thresholds (k >= 5 and 5-Uniform s >= 138) in Lean 4",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving exact values of the Erdos matching number erdosMatchingNum k n s in the near-perfect clique-extremal regime with fully explicit finite thresholds: an exponential window for all k >= 5, s >= k, n >= k*(s+1); an explicit quadratic-threshold corollary for all k >= 5, s >= 2*k^2 + k - 1, and n - (k*(s+1) - 1) <= (s - k + 1)/(2*k); and a 5-uniform theorem for all s >= 138 and 5*(s+1) <= n <= 5*(s+1) + (s+1)/6, together with direct hypergraph upper-bound forms and six definition-fidelity and canonical-construction certifications. Adapts the near-perfect clique-extremal framework of Frankl (2017) and Kolupaev-Kupavskii (2023). Scope boundary: explicit finite-threshold exact values in the near-perfect clique-extremal regime for k >= 5 (and k = 5, s >= 138); uniformities k in {2, 3, 4}, the star-extremal regime, the intermediate gap outside these explicit windows, and extremal uniqueness/stability are outside scope. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Erdos matching conjecture",
+    "hypergraph matchings",
+    "extremal set theory",
+    "extremal combinatorics",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/j.disc.2022.113304",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s11856-017-1595-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1093/qmath/27.1.25",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/s096354831100068x",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jcta.2013.01.008",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.dam.2016.08.003",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jctb.2022.08.002",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2610.16203",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2605.00996",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

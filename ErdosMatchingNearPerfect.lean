@@ -1,0 +1,10 @@
+module
+
+public import ErdosMatchingNearPerfect.ChallengeDefs
+public import ErdosMatchingNearPerfect.Defs
+public import ErdosMatchingNearPerfect.Shifting
+public import ErdosMatchingNearPerfect.BoardReduction
+public import ErdosMatchingNearPerfect.BoardOrbits
+public import ErdosMatchingNearPerfect.OrbitCompletions
+public import ErdosMatchingNearPerfect.ExponentialWindow
+public import ErdosMatchingNearPerfect.FiveUniform

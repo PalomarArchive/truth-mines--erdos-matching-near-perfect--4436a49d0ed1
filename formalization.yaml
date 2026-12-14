@@ -1,0 +1,296 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Near-Perfect Erdős Matching Conjecture with Explicit Thresholds (k ≥ 5 and 5-Uniform s ≥ 138)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving exact values of the Erdős matching
+    number erdosMatchingNum k n s (the maximum number of edges in a k-uniform hypergraph on Fin n
+    containing no s + 1 pairwise disjoint edges) in the near-perfect clique-extremal regime with
+    fully explicit finite thresholds. For every k ≥ 5, s ≥ k, and n ≥ k * (s + 1) satisfying
+    k * (exp((n - (k * (s + 1) - 1)) / (s - k + 1)) - 1) * exp(k ^ 2 / (s - k + 1)) ≤ 1, the
+    theorem erdos_matching_near_perfect proves erdosMatchingNum k n s = (k * (s + 1) - 1).choose k.
+    As an explicit algebraic corollary (erdos_matching_quadratic_window), equality holds for all
+    k ≥ 5, s ≥ 2 * k ^ 2 + k - 1, and k * (s + 1) ≤ n ≤ k * (s + 1) - 1 + (s - k + 1) / (2 * k),
+    improving the cubic threshold s > 101 * k ^ 3 and window width (s + 1) / (100 * k) of
+    Kolupaev–Kupavskii (2023) to a quadratic threshold in k and width roughly (s - k + 1) / (2 * k).
+    For 5-uniform hypergraphs (erdos_matching_five_uniform), the formalization proves
+    erdosMatchingNum 5 n s = (5 * s + 4).choose 5 for every s ≥ 138 and every n satisfying
+    5 * (s + 1) ≤ n ≤ 5 * (s + 1) + (s + 1) / 6. The compared Challenge.lean interface also exports
+    direct hypergraph upper-bound forms and six definition-fidelity and canonical-construction
+    certifications (exists_extremal_hypergraph, card_le_erdosMatchingNum, erdosMatchingNum_one,
+    erdosMatchingNum_subcritical, erdos_matching_clique_attained, erdos_matching_star_attained).
+    This formalization adapts the near-perfect clique-extremal problem framework of Frankl (2017)
+    and Kolupaev–Kupavskii (2023). Scope boundary: this repository establishes explicit
+    finite-threshold exact values in the near-perfect clique-extremal regime for k ≥ 5 (and k = 5,
+    s ≥ 138); uniformities k ∈ {2, 3, 4}, the star-extremal regime, the intermediate gap outside
+    these explicit windows, and uniqueness or stability of extremal families are outside scope. All
+    11 compared theorems in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry
+    outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05C65"
+    - "05C70"
+    - "05D05"
+sources:
+  - title: "Erdős matching conjecture for almost perfect matchings"
+    type: paper
+    id: "doi:10.1016/j.disc.2022.113304"
+    location: "Discrete Mathematics 346(4) (2023), 113304; arXiv:2206.01526"
+    authors:
+      - Dmitriy Kolupaev
+      - Andrey Kupavskii
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Proved the Erdős Matching Conjecture in the near-perfect clique-extremal regime for
+      s > 101 * k ^ 3 and (s + 1) * k ≤ n < (s + 1) * (k + 1 / (100 * k)). This Lean 4 development
+      adapts this near-perfect regime to establish explicit thresholds for all k ≥ 5 (exponential
+      window erdos_matching_near_perfect and quadratic threshold s ≥ 2 * k ^ 2 + k - 1 with window
+      n - (k * (s + 1) - 1) ≤ (s - k + 1) / (2 * k)) and for k = 5 (s ≥ 138 and
+      5 * (s + 1) ≤ n ≤ 5 * (s + 1) + (s + 1) / 6).
+  - title: "Proof of the Erdős matching conjecture in a new range"
+    type: paper
+    id: "doi:10.1007/s11856-017-1595-7"
+    location: "Israel Journal of Mathematics 222(1) (2017), 421-430"
+    authors:
+      - Peter Frankl
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Resolved the Erdős Matching Conjecture in the near-perfect clique-extremal regime
+      (s + 1) * k ≤ n < (s + 1) * (k + ε(k)) for s > k ≥ 2 and a positive constant ε(k). This
+      development adapts this near-perfect regime to obtain explicit finite thresholds and windows
+      for all k ≥ 5 and for k = 5, s ≥ 138.
+  - title: "A problem on independent r-tuples"
+    type: paper
+    location: "Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 8 (1965), 93-95"
+    authors:
+      - Paul Erdős
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Formulated the Erdős Matching Conjecture predicting that the maximum number of edges in a
+      k-uniform hypergraph on n vertices without s + 1 pairwise disjoint edges is
+      max {choose(k * (s + 1) - 1, k), choose(n, k) - choose(n - s, k)} for all n ≥ k * (s + 1).
+  - title: "Sets of independent edges of a hypergraph"
+    type: paper
+    id: "doi:10.1093/qmath/27.1.25"
+    location: "The Quarterly Journal of Mathematics 27(1) (1976), 25-32"
+    authors:
+      - B. Bollobás
+      - D. E. Daykin
+      - P. Erdős
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Established the star-extremal case of the Erdős Matching Conjecture for n > 2 * k ^ 3 * s.
+  - title: "The Size of a Hypergraph and its Matching Number"
+    type: paper
+    id: "doi:10.1017/s096354831100068x"
+    location: "Combinatorics, Probability and Computing 21(3) (2012), 442-450"
+    authors:
+      - Hao Huang
+      - Po-Shen Loh
+      - Benny Sudakov
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proved the star-extremal case of the Erdős Matching Conjecture for n > 3 * k ^ 2 * s.
+  - title: "Improved bounds for Erdős' Matching Conjecture"
+    type: paper
+    id: "doi:10.1016/j.jcta.2013.01.008"
+    location: "Journal of Combinatorial Theory, Series A 120(5) (2013), 1068-1072"
+    authors:
+      - Peter Frankl
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Established the linear star-extremal bound n ≥ (2 * s + 1) * k - s for the Erdős Matching
+      Conjecture.
+  - title: "On the maximum number of edges in a hypergraph with given matching number"
+    type: paper
+    id: "doi:10.1016/j.dam.2016.08.003"
+    location: "Discrete Applied Mathematics 216 (2017), 562-581"
+    authors:
+      - Peter Frankl
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Completely resolved the Erdős Matching Conjecture for 3-uniform hypergraphs (k = 3) for all
+      n ≥ 3 * s + 2.
+  - title: "The Erdős Matching Conjecture and concentration inequalities"
+    type: paper
+    id: "doi:10.1016/j.jctb.2022.08.002"
+    location: "Journal of Combinatorial Theory, Series B 157 (2022), 366-400; arXiv:1806.08855"
+    authors:
+      - Peter Frankl
+      - Andrey Kupavskii
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proved the star-extremal case of the Erdős Matching Conjecture for
+      n ≥ (5 / 3) * s * k - (2 / 3) * s and sufficiently large s.
+  - title: "A Proof of the Erdős Matching Conjecture for Large Matchings via Sharp Tail Probability for Sums of i.i.d. Nonnegative Random Variables"
+    type: paper
+    id: "arXiv:2610.16203"
+    location: "arXiv:2610.16203 (2026)"
+    authors:
+      - Cheng Chi
+      - Shuang Sun
+      - Yan Wang
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proved the full Erdős Matching Conjecture (both clique and star regimes, together with
+      extremal equality classification) for every fixed k ≥ 3, all sufficiently large s ≥ s_0(k)
+      with a non-explicit threshold, and all n ≥ k * (s + 1).
+  - title: "Families without s-matchings: the other end"
+    type: paper
+    id: "arXiv:2605.00996"
+    location: "arXiv:2605.00996 (2026)"
+    authors:
+      - Andrey Kupavskii
+      - Georgy Sokolov
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies the non-uniform analogue of the clique-extremal matching regime for n = m * s + c
+      and sufficiently large s ≥ s_0(m, c).
+related_formalizations:
+  - id: "PALOMAR-2026-11-21-000003"
+    relationship: other
+    note: >-
+      Formalizes the sharp i.i.d. tail probability bound and the full Erdős Matching Conjecture
+      (both clique and star regimes plus equality classification) for every fixed k ≥ 3 and all
+      sufficiently large s ≥ s_0(k) with a non-explicit existential threshold
+      (SharpTailMatching.large_matching_bound and SharpTailMatching.large_matching_equality). Our
+      formalization is complementary in scope: it establishes fully explicit finite thresholds in
+      the near-perfect clique-extremal regime for all k ≥ 5 (erdos_matching_near_perfect and
+      erdos_matching_quadratic_window for s ≥ 2 * k ^ 2 + k - 1) and for k = 5
+      (erdos_matching_five_uniform for s ≥ 138 and 5 * (s + 1) ≤ n ≤ 5 * (s + 1) + (s + 1) / 6).
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 11 compared theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Out of scope: uniformities
+    k ∈ {2, 3, 4}, the star-extremal regime (n large relative to k * (s + 1)), the intermediate
+    gap outside the explicit windows proved here, and uniqueness or stability of extremal
+    hypergraphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical analysis and the complete Lean 4.35.0 formalization of the seven
+        ErdosMatchingNearPerfect modules in the source workspace (completed 2026-12-03 to
+        2026-12-08; per-commit model identifiers were not logged in git metadata); and (2) an
+        Antigravity agent session on 2026-12-14 carrying out the standalone Palomar Comparator
+        packaging, separating the proof-free Challenge.lean interface, adding definition-fidelity
+        and canonical-construction certifications (erdosMatchingNum_one,
+        erdosMatchingNum_subcritical, erdos_matching_star_attained), verifying all citations and
+        Palomar Registry references live, and running the deterministic hygiene audit and remote
+        Lean/Comparator verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all 11 theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons and prior-art
+    searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Five modeling, interface, and scope details deserve explicit disclosure:
+    (1) Parameter order: erdosMatchingNum k n s follows the standard notation m_k(n, s)
+    (uniformity k, vertex count n on Fin n, matching number at most s, i.e., IsMatchingFree
+    (s + 1)), whereas the headline theorems take parameters (k s n : ℕ) (or (s n : ℕ) for k = 5).
+    (2) Natural-number subtraction: in erdos_matching_near_perfect and
+    erdos_matching_quadratic_window, the expressions k * (s + 1) - 1, n - (k * (s + 1) - 1), and
+    s - k + 1 never truncate under the explicit hypotheses 5 ≤ k, k ≤ s, and k * (s + 1) ≤ n
+    (in particular, n - (k * (s + 1) - 1) ≥ 1 and s - k + 1 ≥ 1).
+    (3) Degeneracy at k = 0: because a hypergraph is represented as Finset (Finset (Fin n)), the
+    empty edge ∅ can appear at most once in a matching M, so IsMatchingFree (s + 1) holds
+    vacuously for k = 0 and s ≥ 1. All headline theorems require 5 ≤ k (and
+    erdos_matching_clique_attained requires 1 ≤ k).
+    (4) Supremum attainment on ℕ: erdosMatchingNum k n s is defined via sSup on Set ℕ and is
+    certified to be an attained maximum by exists_extremal_hypergraph and card_le_erdosMatchingNum,
+    anchored by erdosMatchingNum_one, erdosMatchingNum_subcritical,
+    erdos_matching_clique_attained, and erdos_matching_star_attained. Every compared declaration in
+    Challenge.lean uses only the four standard combinatorial definitions (IsUniform, IsMatching,
+    IsMatchingFree, erdosMatchingNum) and standard Mathlib primitives.
+    (5) Scope boundary: the headline theorems prove explicit finite-threshold exact edge counts in
+    the near-perfect clique-extremal regime for k ≥ 5 and for k = 5, s ≥ 138. Uniformities
+    k ∈ {2, 3, 4}, the star-extremal regime, the intermediate gap outside these explicit windows,
+    and uniqueness or stability of extremal hypergraphs are outside scope.
+review:
+  status: unreviewed
+  reviewers:
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator verification (--paranoid and renamed-module) on the formal proofs"
+    - "Live Crossref DOI, DataCite arXiv, and Palomar Registry lookups, plus deterministic repository audit (not kernel-verified)"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification checks only the
+    Lean proofs of the 11 compared declarations against Challenge.lean; literature comparisons and
+    prior-art checks against Crossref, DataCite, and the live Palomar Registry (which lists
+    PALOMAR-2026-11-21-000003 for the asymptotic large-matching regime of Chi–Sun–Wang
+    arXiv:2610.16203) are not kernel-verified and are subject to coverage limits outside the
+    searched venues.
+alignment:
+  namespace: ErdosMatchingNearPerfect
+  statements:
+    - source: "Definition fidelity: erdosMatchingNum k n s is attained by a k-uniform (s + 1)-matching-free hypergraph on Fin n"
+      lean: "ErdosMatchingNearPerfect.exists_extremal_hypergraph"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: every k-uniform (s + 1)-matching-free hypergraph on Fin n has at most erdosMatchingNum k n s edges"
+      lean: "ErdosMatchingNearPerfect.card_le_erdosMatchingNum"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: exact 1-uniform matching number erdosMatchingNum 1 n s = min n s"
+      lean: "ErdosMatchingNearPerfect.erdosMatchingNum_one"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: subcritical range n < k * (s + 1) yields erdosMatchingNum k n s = n.choose k"
+      lean: "ErdosMatchingNearPerfect.erdosMatchingNum_subcritical"
+      module: Challenge
+      status: proved
+    - source: "Canonical clique construction: attainability of (k * (s + 1) - 1).choose k edges for 1 ≤ k and k * (s + 1) ≤ n"
+      lean: "ErdosMatchingNearPerfect.erdos_matching_clique_attained"
+      module: Challenge
+      status: proved
+    - source: "Canonical star (hitting-set) construction: attainability of n.choose k - (n - s).choose k edges for s ≤ n"
+      lean: "ErdosMatchingNearPerfect.erdos_matching_star_attained"
+      module: Challenge
+      status: proved
+    - source: "Main near-perfect theorem (exponential window) for k ≥ 5: erdosMatchingNum k n s = (k * (s + 1) - 1).choose k"
+      lean: "ErdosMatchingNearPerfect.erdos_matching_near_perfect"
+      module: Challenge
+      status: proved
+    - source: "Direct hypergraph upper-bound form of erdos_matching_near_perfect"
+      lean: "ErdosMatchingNearPerfect.erdos_matching_near_perfect_upper_bound"
+      module: Challenge
+      status: proved
+    - source: "Explicit quadratic-threshold window corollary for k ≥ 5, s ≥ 2 * k ^ 2 + k - 1, and n - (k * (s + 1) - 1) ≤ (s - k + 1) / (2 * k)"
+      lean: "ErdosMatchingNearPerfect.erdos_matching_quadratic_window"
+      module: Challenge
+      status: proved
+    - source: "Five-uniform theorem for s ≥ 138 and 5 * (s + 1) ≤ n ≤ 5 * (s + 1) + (s + 1) / 6: erdosMatchingNum 5 n s = (5 * s + 4).choose 5"
+      lean: "ErdosMatchingNearPerfect.erdos_matching_five_uniform"
+      module: Challenge
+      status: proved
+    - source: "Direct hypergraph upper-bound form of erdos_matching_five_uniform"
+      lean: "ErdosMatchingNearPerfect.erdos_matching_five_uniform_upper_bound"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
